@@ -1,0 +1,19 @@
+# RustUtil Tracker: production setup
+
+The public dashboard is available at `https://vatrtimur-creator.github.io/RustUtil-Tracker/`.
+
+The frontend uses the existing Cloudflare Worker at `https://rustplus-bridge.vatrtimur.workers.dev`. The Worker reports `pairing-required` until a user has authenticated through Steam and completed a legitimate Rust+ pairing flow.
+
+## For a user
+
+1. Open the Pages URL and choose **Войти через Steam**.
+2. Keep the Steam session in the same browser.
+3. Run the account's private Rust+ connector and pairing listener, or use an always-on Node host configured for that account.
+4. In Rust, open **Esc → Rust+ → Pair with Server**.
+5. Return to the dashboard and refresh.
+
+The browser never asks for an IP, port, Rust+ player token, QR code, Steam password or Steam Guard code. Each account receives only its own server list and tracker state.
+
+## Important hosting limitation
+
+A free Cloudflare Worker can proxy and authenticate requests, but it cannot run the Node Rust+ process itself. The connector must run on an always-on Node-capable machine. Until it is running, the UI intentionally shows `pairing_required` or `not_connected`.
