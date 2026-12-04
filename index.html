@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="RustUtil Tracker — личный Steam и Rust+ dashboard.">
+  <title>RustUtil Tracker</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#profile"><span class="brand-mark">RU</span><span><b>RUSTUTIL</b><small>TRACKER</small></span></a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#profile" data-view="profile" class="active"><span>01</span>Профиль</a>
+        <a href="#players" data-view="players"><span>02</span>Игроки</a>
+        <a href="#servers" data-view="servers"><span>03</span>Серверы</a>
+        <a href="#activity" data-view="activity"><span>04</span>Активность</a>
+        <a href="#rustplus" data-view="rustplus"><span>05</span>Rust+</a>
+      </nav>
+      <div class="account" id="account-card"><div class="avatar" id="account-avatar">—</div><div class="account-copy"><b id="account-name">Steam не подключён</b><small id="account-status">Данные из backend отсутствуют</small></div><button id="login" class="button button-small">Войти</button></div>
+      <div class="sidebar-foot">PRIVATE TRACKER<br><span>NO SHARED SERVERS</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="kicker">PERSONAL RUST INTELLIGENCE</span><h1 id="page-title">Профиль</h1></div><div class="top-actions"><span id="connection" class="connection unknown"><i></i>not_connected</span><button id="refresh" class="icon-button" title="Обновить">↻</button></div></header>
+      <div id="notice" class="notice" hidden></div>
+      <section id="view-profile" class="view active-view">
+        <div class="hero-grid"><article class="hero-card"><div class="hero-label">ACCOUNT SNAPSHOT</div><div class="hero-identity"><div class="avatar avatar-xl" id="profile-avatar">—</div><div><h2 id="profile-name">Steam аккаунт не подключён</h2><p id="profile-id">Войди через Steam, чтобы открыть личные данные</p></div></div><div class="hero-actions"><button id="profile-login" class="button">Войти через Steam</button><span class="muted">Только твой account scope</span></div></article><article class="metric-card"><span>Состояние</span><strong id="metric-state">not_connected</strong><small>Не заменяется Steam total hours</small></article></div>
+        <div class="section-head"><div><span class="kicker">LIVE SOURCE</span><h2>Текущая сессия</h2></div><span class="source-tag">Rust+ backend</span></div>
+        <article class="session-card" id="session-card"><div class="status-ring unknown"></div><div class="session-main"><strong id="session-title">Нет подтверждённой сессии</strong><span id="session-server">Сервер появится после личного Rust+ pairing</span></div><div class="session-duration" id="session-duration">—</div></article>
+        <div class="section-head"><div><span class="kicker">TRUST MODEL</span><h2>Откуда берутся данные</h2></div></div><div class="source-grid"><article><b>Steam</b><p>Профиль, avatar и total hours — отдельный источник.</p></article><article><b>Rust+</b><p>Онлайн, сервер и длительность текущей сессии — только от подтверждённого connector.</p></article><article><b>Account scope</b><p>Серверы и tracker data принадлежат только авторизованному SteamID64.</p></article></div>
+      </section>
+      <section id="view-players" class="view"><div class="section-head"><div><span class="kicker">TRACK LIST</span><h2>Игроки</h2></div><button class="button" id="add-player">Добавить игрока</button></div><div class="toolbar"><input id="player-search" placeholder="SteamID64 или ник" autocomplete="off"><button class="button" id="search-player">Найти</button></div><div id="players-list" class="card-list"><div class="empty">Нет отслеживаемых игроков. Добавь профиль после подключения источника данных.</div></div></section>
+      <section id="view-servers" class="view"><div class="section-head"><div><span class="kicker">PRIVATE SERVERS</span><h2>Серверы</h2></div><span class="source-tag" id="server-count">0 серверов</span></div><div id="servers-list" class="server-grid"><div class="empty">Личные Rust+ серверы появятся после привязки в игре.</div></div></section>
+      <section id="view-activity" class="view"><div class="section-head"><div><span class="kicker">EVENT STREAM</span><h2>Активность</h2></div><span class="source-tag">verified events</span></div><div id="activity-list" class="activity-list"><div class="empty">События появятся после подключения Rust+ backend.</div></div></section>
+      <section id="view-rustplus" class="view"><div class="section-head"><div><span class="kicker">OFFICIAL PAIRING</span><h2>Rust+</h2></div><span id="pair-badge" class="source-tag">pairing_required</span></div><article class="pair-card"><h3>Личная привязка Rust+</h3><p>Не вводи IP, порт или playerToken в браузер. Pairing listener получает официальное событие и отправляет его в твой account-scoped connector.</p><ol><li>Войди через Steam.</li><li>Запусти локальный connector и pairing listener.</li><li>В Rust открой <b>Esc → Rust+ → Pair with Server</b>.</li><li>Обнови dashboard.</li></ol><button id="pair" class="button">Проверить подключение</button></article></section>
+      <footer>RustUtil Tracker · independent project · Steam and Rust+ sources stay separated</footer>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
