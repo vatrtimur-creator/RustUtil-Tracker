@@ -19,3 +19,9 @@ The browser never asks for an IP, port, Rust+ player token, QR code, Steam passw
 A free Cloudflare Worker can proxy and authenticate requests, but it cannot run the Node Rust+ process itself. The connector must run on an always-on Node-capable machine. Until it is running, the UI intentionally shows `pairing_required` or `not_connected`.
 
 When connected, the dashboard requests account state once per hour and also refreshes when the tab becomes visible again. Each request wakes the Worker for that request; it does not keep a Worker process running.
+
+## On-demand Render wake
+
+The Rust+ tab includes **Запустить / проверить connector**. It calls the authenticated Worker route `POST /account/rustplus/wake`. The Worker first requests the connector `/health` endpoint (which wakes a sleeping Render web service), then requests `/v1/accounts/<SteamID64>/refresh`. The Steam session supplies the SteamID64; the browser cannot choose another account.
+
+The Worker route must be deployed in the production Worker and must use the existing `RUSTPLUS_CONNECTOR_URL` and `RUSTPLUS_CONNECTOR_SECRET` variables. Render must expose the connector as an HTTPS web service and define `CONNECTOR_SHARED_SECRET`, `CONNECTOR_DATA_KEY`, and a persistent data strategy. Render Free can sleep again after inactivity, so this is on-demand collection, not continuous background monitoring. The UI only changes to connected when the backend confirms it; it never fabricates online status.
