@@ -21,5 +21,5 @@ $('login').addEventListener('click',login); $('profile-login').addEventListener(
 const HOUR_MS = 60 * 60 * 1000;
 refresh();
 // Cloudflare Worker is request-driven: every refresh below wakes it briefly and then it sleeps again.
-setInterval(() => { if (state.tracker?.connected) refresh(); }, HOUR_MS);
+setInterval(refresh, HOUR_MS);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
