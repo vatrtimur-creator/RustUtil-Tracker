@@ -18,4 +18,8 @@ async function refresh(){ setText('refresh','…'); try{ state.account=await get
 function login(){ location.href=`${API}/auth/steam?return_to=${encodeURIComponent(location.href)}`; }
 for(const link of document.querySelectorAll('[data-view]')) link.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(item=>item.classList.toggle('active',item===link));document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active-view',view.id===`view-${link.dataset.view}`));setText('page-title',link.textContent.replace(/^\d+/, '').trim());});
 $('login').addEventListener('click',login); $('profile-login').addEventListener('click',login); $('refresh').addEventListener('click',refresh); $('pair').addEventListener('click',refresh); $('search-player').addEventListener('click',()=>alert('Поиск подключится после настройки серверного Steam/BattleMetrics источника. Выдуманные профили не показываются.')); $('add-player').addEventListener('click',()=>document.querySelector('[data-view="players"]').click());
-refresh(); setInterval(()=>{ if(state.tracker?.connected) refresh(); },60000);
+const HOUR_MS = 60 * 60 * 1000;
+refresh();
+// Cloudflare Worker is request-driven: every refresh below wakes it briefly and then it sleeps again.
+setInterval(() => { if (state.tracker?.connected) refresh(); }, HOUR_MS);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });

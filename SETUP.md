@@ -17,3 +17,5 @@ The browser never asks for an IP, port, Rust+ player token, QR code, Steam passw
 ## Important hosting limitation
 
 A free Cloudflare Worker can proxy and authenticate requests, but it cannot run the Node Rust+ process itself. The connector must run on an always-on Node-capable machine. Until it is running, the UI intentionally shows `pairing_required` or `not_connected`.
+
+When connected, the dashboard requests account state once per hour and also refreshes when the tab becomes visible again. Each request wakes the Worker for that request; it does not keep a Worker process running.
