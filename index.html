@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="RustUtil Tracker — личный Steam и Rust+ dashboard.">
   <title>RustUtil Tracker</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=shape-round-2">
 </head>
 <body>
   <div class="shell">
@@ -22,8 +22,9 @@
       <div class="account" id="account-card"><div class="avatar" id="account-avatar">—</div><div class="account-copy"><b id="account-name">Steam не подключён</b><small id="account-status">Данные из backend отсутствуют</small></div><button id="login" class="button button-small">Войти</button></div>
       <div class="sidebar-foot">PRIVATE TRACKER<br><span>NO SHARED SERVERS</span></div>
     </aside>
+    <button id="menu-overlay" class="menu-overlay" type="button" aria-label="Закрыть меню"></button>
     <main class="main">
-      <header class="topbar"><div><span class="kicker">PERSONAL RUST INTELLIGENCE</span><h1 id="page-title">Профиль</h1></div><div class="top-actions"><span id="connection" class="connection unknown"><i></i>not_connected</span><button id="refresh" class="icon-button" title="Обновить">↻</button></div></header>
+      <header class="topbar"><div class="top-title"><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button><div><span class="kicker">PERSONAL RUST INTELLIGENCE</span><h1 id="page-title">Профиль</h1></div></div><div class="top-actions"><span id="connection" class="connection unknown"><i></i>not_connected</span><button id="refresh" class="icon-button" title="Обновить">↻</button></div></header>
       <div id="notice" class="notice" hidden></div>
       <section id="view-profile" class="view active-view">
         <div class="hero-grid"><article class="hero-card"><div class="hero-label">ACCOUNT SNAPSHOT</div><div class="hero-identity"><div class="avatar avatar-xl" id="profile-avatar">—</div><div><h2 id="profile-name">Steam аккаунт не подключён</h2><p id="profile-id">Войди через Steam, чтобы открыть личные данные</p></div></div><div class="hero-actions"><button id="profile-login" class="button">Войти через Steam</button><span class="muted">Только твой account scope</span></div></article><article class="metric-card"><span>Состояние</span><strong id="metric-state">not_connected</strong><small>Не заменяется Steam total hours</small></article></div>
