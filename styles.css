@@ -331,3 +331,18 @@ html[data-theme="clay"] body { background: radial-gradient(circle at 82% -10%, r
 .theme-preview-clay i:nth-child(1) { background: #df9b6b; }
 .theme-preview-clay i:nth-child(2) { background: #765746; }
 .theme-preview-clay i:nth-child(3) { background: #b5d29a; }
+
+/* Local block-shape presets. Sharp preserves the original console geometry. */
+html[data-shape="sharp"] { --block-radius: 0px; --control-radius: 0px; --avatar-radius: 0px; }
+html[data-shape="soft"] { --block-radius: 12px; --control-radius: 9px; --avatar-radius: 10px; }
+html[data-shape="round"] { --block-radius: 22px; --control-radius: 16px; --avatar-radius: 18px; }
+.hero-card, .metric-card, .session-card, .source-grid article, .pair-card, .player-card, .server-card, .activity-row, .settings-card, .settings-info, .account, .empty, .theme-option { border-radius: var(--block-radius, 0px); }
+.button, .icon-button, .toolbar input, .settings-toggle, .shape-option { border-radius: var(--control-radius, 0px); }
+.avatar, .avatar-xl, .event-mark { border-radius: var(--avatar-radius, 0px); }
+.shape-control { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-top: 24px; padding: 18px 0 0; border-top: 1px solid var(--line-soft); }
+.shape-control h3 { margin-top: 6px; font-size: 15px; }
+.shape-control p { margin-top: 5px; color: var(--muted); font-size: 12px; }
+.shape-options { display: flex; gap: 6px; flex-shrink: 0; }
+.shape-option { min-width: 70px; padding: 9px 11px; color: var(--muted); border: 1px solid var(--line); background: rgba(255,255,255,.025); font: 11px ui-monospace, monospace; transition: .2s ease; }
+.shape-option:hover, .shape-option.active { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 620px) { .shape-control { align-items: flex-start; flex-direction: column; } .shape-options { width: 100%; } .shape-option { flex: 1; } }
