@@ -1,0 +1,9 @@
+{
+  "name": "rustutil-rustplus-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/index.js", "test": "node --test test/*.test.js" },
+  "dependencies": { "@liamcottle/push-receiver": "0.0.3", "@liamcottle/rustplus.js": "2.5.0", "express": "5.1.0" }
+}
